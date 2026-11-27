@@ -1,0 +1,31 @@
+
+#!name=微博净化[墨鱼版]
+#!desc=微博净化及自定义设置 V0.1.53
+#!author=ddgksf2013, zmqcherish
+#!category=去广告
+
+# 更新时间：2026-10-19
+# 原始配置：https://ddgksf2013.top/rewrite/WeiboEnhanced.conf
+
+[Script]
+
+# > 微博净化设置页面及配置读取
+微博设置读取 = type=http-request, pattern=^https://api\.weibo\.cn/__qx_weibo_settings__/(?:api/config)?(?=[?#]|$), script-path=https://ddgksf2013.top/scripts/weibo_json.js, timeout=60
+
+# > 微博净化设置保存及重置
+微博设置保存 = type=http-request, pattern=^https://api\.weibo\.cn/__qx_weibo_settings__/api/(?:save|reset)(?=[?#]|$), requires-body=true, max-size=0, script-path=https://ddgksf2013.top/scripts/weibo_json.js, timeout=60
+
+# > 微博综合净化
+微博综合净化 = type=http-response, pattern=^https?://api\.weibo\.cn(?:/2/statuses/container_timeline_hot|/2/statuses/container_positive|/2/guest/container_timeline_hot|/2/statuses/container_timeline_unread|/2/statuses/container_timeline|/2/live/media_homelist|/2/remind/hometab_dot|/2/remind/unread_count|/2/statuses/container_detail|/2/statuses/container_detail_comment|/2/statuses/container_detail_forward|/2/statuses/variety|/2/comments/build_comments|/2/search/finder|/2/search/container_timeline|/2/search/container_discover|/2/!/was/finder/searchbarchange|/2/cardlist|/2/flowpage|/2/searchall|/2/profile/me|/2/profile/container_timeline|/2/video/flow_stream|/2/video/flow_stream_cache|/2/push/daily|/2/push/active|/2/push/info|/2/guest/push_active|/2/groups/allgroups/v2|/2/client/abserver_list|/2/checkin/show|/2/video/remind_info|/2/video/home_channels)(?=[?#]|$), requires-body=true, max-size=0, script-path=https://ddgksf2013.top/scripts/weibo_json.js, timeout=60
+
+# > 开屏广告预加载
+微博开屏预加载 = type=http-response, pattern=^https?://bootpreload\.uve\.weibo\.com(?:/v2/ad/preload)(?=[?#]|$), requires-body=true, max-size=0, script-path=https://ddgksf2013.top/scripts/weibo_json.js, timeout=60
+
+# > 实时开屏广告
+微博实时开屏 = type=http-response, pattern=^https?://bootrealtime\.uve\.weibo\.com(?:/v3/ad/realtime)(?=[?#]|$), requires-body=true, max-size=0, script-path=https://ddgksf2013.top/scripts/weibo_json.js, timeout=60
+
+# > 微博广告拉取
+微博广告拉取 = type=http-response, pattern=^https?://wbapp\.uve\.weibo\.com(?:/wbapplua/wbpullad\.lua)(?=[?#]|$), requires-body=true, max-size=0, script-path=https://ddgksf2013.top/scripts/weibo_json.js, timeout=60
+
+[MITM]
+hostname = %APPEND% api.weibo.cn, bootpreload.uve.weibo.com, bootrealtime.uve.weibo.com, wbapp.uve.weibo.com
