@@ -1,59 +1,18 @@
 #!name=拼多多去广告
-#!desc=移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。
+#!version=v1.0.1
+#!desc=拼多多去广告：过滤首页接口中明确标记的推广商品，开屏接口返回已观察到的空结果；未知结构与全广告页原样放行。
+#!author=许舟
 #!category=去广告
-#!date=2026-9-18 17:26:24
-
-[Rule]
-AND,((URL-REGEX, ^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?), (USER-AGENT, *com.xunmeng.pinduoduo*)), REJECT
-AND,((URL-REGEX, ^http:\/\/\[[0-9a-fA-F:]+\]\/d(\d)?\?), (USER-AGENT, *com.xunmeng.pinduoduo*)), REJECT
-AND,((DOMAIN, api.pinduoduo.com), (PROTOCOL, QUIC)), REJECT
-DOMAIN, titan.pinduoduo.com, REJECT
-DOMAIN, xg.pinduoduo.com, REJECT
-DOMAIN, cdl-1.pddpic.com, REJECT
-DOMAIN, cdl-p2.pddpic.com, REJECT
-DOMAIN, cd-1.pddpic.com, REJECT
-DOMAIN, apm.pinduoduo.com, REJECT
-DOMAIN, th-b.pinduoduo.com, REJECT
-DOMAIN, ta.pinduoduo.com, REJECT
-DOMAIN, th.pinduoduo.com, REJECT
-DOMAIN, th-a.pinduoduo.com, REJECT
-DOMAIN, ta-a.pinduoduo.com, REJECT
-DOMAIN, meta.pinduoduo.com, REJECT
-DOMAIN, apm-a.pinduoduo.com, REJECT
+#!tag=去广告
+#!homepage=https://github.com/zhiaon/Modules
 
 [Map Local]
-^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/unrated_order_for_unreceived_tab\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/query_order_list_tabs_element\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_express_group\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/search_hotquery\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/new_chat_group\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/alexa\/goods\/back_up\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/personal\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/brand-olay\/goods_detail\/bybt_guide\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/engels\/reviews\/require\/append\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/my_order_group\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/likes\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/phantom\/gbdbpdv\/extra\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/manufacturer\/cross\/shortcut\/list\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/dunkirk\/liveactivity\/push\/create\/url\/report\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/engels\/wait\/receive\/review\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/buffon\/nasus\/recommend\? data-type=text data="{}" status-code=200
-^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v2\/query\/goods_detail_with_tags\? data-type=text data="{}" status-code=200
+# 开屏接口：返回空结果，保持 App 正常逻辑
+^https://api\.pinduoduo\.com/api/cappuccino/splash(?:\?|$) data-type=base64 data="eyJzaXplIjowfQ==" status-code=200 header="Content-Type:application/json"
 
 [Script]
-# 扫码取件脚本
-拼多多_扫码取件 = type=http-response,pattern=^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?from_app_scan,script-path=https://kelee.one/Resource/JavaScript/PinDuoDuo/PinDuoDuo_remove_ads.js,requires-body=true,max-size=0
-
-# JSON-Del 字段剔除替代脚本
-拼多多_首页精简_del = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/mieqq/mieqq/master/replace-body.js,argument=result.dy_module.irregular_banner_dy=&result.icon_set=&result.search_bar_hot_query=
-拼多多_搜索推荐_del = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/search\?,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/mieqq/mieqq/master/replace-body.js,argument=expansion=
-拼多多_个人中心_del = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/mieqq/mieqq/master/replace-body.js,argument=monthly_card_entrance=&personal_center_style_v2_vo=&icon_set.icons=&icon_set.top_personal_icons=&personal_banner=
-拼多多_商品详情_del = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/mieqq/mieqq/master/replace-body.js,argument=bottom_section_list=&ui.bottom_section=&ui.live_section.float_info=
-拼多多_订单详情_del = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\?,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/mieqq/mieqq/master/replace-body.js,argument=data.goods_list=
-拼多多_订单列表_del = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/order\/,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/mieqq/mieqq/master/replace-body.js,argument=marketing_banner_vo=&shipping.banner_above_recommend=
+# 只处理首页商品流；不拦图床、搜索、红包、支付和埋点
+PDD首页推广过滤 = type=http-response,pattern=^https://api\.pinduoduo\.com/api/alexa/cells/hub/v3(?:\?|$),requires-body=true,max-size=1048576,timeout=10,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pinduoduo-clean.js,script-update-interval=86400
 
 [MITM]
-hostname = %APPEND% api.pinduoduo.com, m.pinduoduo.net
+hostname = %APPEND% api.pinduoduo.com
