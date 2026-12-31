@@ -8,7 +8,7 @@ DOMAIN,playback.newbuy.chinaunicom.cn,REJECT
 DOMAIN-SUFFIX,ad.10010.com,REJECT
 
 [Script]
-Unicom-Clean = type=http-response,pattern="^https://(img\\.client\\.10010\\.com/myinfo12/index\\.html(\\?|$)|m\\.client\\.10010\\.com/(mobileService/customer/(accountListData|getclientconfig)\\.htm(\\?|$)|mobileService/activity/homePopUpActivityNew\\.htm(\\?|$)|clientIndex/api/v1/index/(queryIndexCfig|queryIndexExclusiveOffers|queryOMO|queryIndexWaterfall)/|clientIndex/homefusion/fuInter(\\?|$)|clientIndex/v1/api/(navHome|query517Active)(\\?|$)|mobileserviceNine/api/v1/homeService/getServiceHomeMarketingBits(\\?|$)|getDataFromService\\?.*methodType=topAdGet)|activity\\.10010\\.com/activityRecharge2026/pop/queryPopInfo(\\?|$))",requires-body=true,max-size=-1,timeout=30,script-path=https://raw.githubusercontent.com/linuszlx/JS/main/ChinaUnicom/unicom-clean.js
+Unicom-Clean = type=http-response,pattern="^https://(img\\.client\\.10010\\.com/(myinfo12|homejingxuan12)/index\\.html(\\?|$)|m\\.client\\.10010\\.com/(mobileService/customer/(accountListData|getclientconfig)\\.htm(\\?|$)|mobileService/activity/homePopUpActivityNew\\.htm(\\?|$)|clientIndex/api/v1/index/(queryIndexCfig|queryIndexExclusiveOffers|queryOMO|queryIndexWaterfall)/|clientIndex/homefusion/fuInter(\\?|$)|clientIndex/v1/api/(navHome|query517Active)(\\?|$)|mobileserviceNine/api/v1/homeService/getServiceHomeMarketingBits(\\?|$)|getDataFromService\\?.*methodType=topAdGet)|activity\\.10010\\.com/activityRecharge2026/pop/queryPopInfo(\\?|$))",requires-body=true,max-size=-1,timeout=30,script-path=https://raw.githubusercontent.com/linuszlx/JS/main/ChinaUnicom/unicom-clean.js
 
 [MITM]
 hostname = %APPEND% m.client.10010.com, img.client.10010.com, activity.10010.com
